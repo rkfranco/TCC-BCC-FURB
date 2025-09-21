@@ -1,0 +1,12 @@
+@startuml
+class AgentManager {
+    agent_analysis()
+        rf_analyzer
+    svm_classifier
+    cnn_analyzer
+    sentiment_analyzer
+    llm_analyzer
+    text_processor
+    __init__()
+}
+@enduml

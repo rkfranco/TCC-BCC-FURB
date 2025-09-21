@@ -1,0 +1,7 @@
+@startuml
+class RFMetadataAnalyzer {
+    analyze()
+        model
+    __init__()
+}
+@enduml

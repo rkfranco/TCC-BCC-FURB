@@ -1,0 +1,55 @@
+
+%%{init: {'theme':'forest'}}%%
+
+sequenceDiagram
+
+    Title Sequence diagram of AgentManager.agent_analysis() of /agent/agent_manager.py
+
+    participant p1 as agent_analysis()<br>:agentagent_manager.py/AgentManager
+    participant p2 as text_processor<br>:utilstext_utils.py/TextProcessor
+    participant p3 as rf_analyzer<br>:agentrf_news.py/RFMetadataAnalyzer
+    participant p4 as svm_classifier<br>:agentsvm_tokens.py/SVMNewsClassifier
+    participant p5 as cnn_analyzer<br>:agentcnn.py/CNNAnalyser
+    participant p6 as sentiment_analyzer<br>:agentsentiment_detector.py/SentimentAnalyzer
+    participant p7 as llm_analyzer<br>:agentllm.py/LLMAnalyser
+
+
+	p1 ->>+ p2: 1: preprocess(news)
+	p2 ->>+ p2: 1.1: normalize(text)
+	p2 -->>- p2: 1.1: return value
+	p2 -->>- p1: 1: return value
+	p1 ->>+ p2: 2: preprocess(news, True)
+	p2 ->>+ p2: 2.1: normalize(text)
+	p2 -->>- p2: 2.1: return value
+	p2 -->>- p1: 2: return value
+	p1 ->>+ p2: 3: extract_features(self.text_processor.preprocess(news,<br>True))
+	p2 -->>- p1: 3: return value
+	p1 ->>+ p3: 4: analyze(features)
+	p3 -->>- p1: 4: return value
+	p1 ->>+ p4: 5: predict(news)
+	p4 -->>- p1: 5: return value
+	p1 ->>+ p5: 6: cnn_news_analyse(processed_news)
+	p5 ->>+ p2: 6.1: preprocess(news)
+	p2 ->>+ p2: 6.1.1: normalize(text)
+	p2 -->>- p2: 6.1.1: return value
+	p2 -->>- p5: 6.1: return value
+	p5 -->>- p1: 6: return value
+	p1 ->>+ p6: 7: analyze(news)
+	p6 -->>- p1: 7: return value
+	p1 ->>+ p7: 8: llm_analyze(news, font, link, author, propagation)
+	p7 ->>+ p7: 8.1: insert_values_prompt(prompt, news, font, link, author,<br>propagation)
+	p7 ->>+ p7: 8.1.1: search_news(news)
+	p7 ->>+ p7: 8.1.1.1: get_key_words(news)
+	p7 -->>- p7: 8.1.1.1: return value
+	p7 -->>- p7: 8.1.1: return value
+	p7 -->>- p7: 8.1: return value
+	p7 ->>+ p7: 8.2: format_response_json(response.text)
+	p7 -->>- p7: 8.2: return value
+	p7 -->>- p1: 8: return value
+	p1 ->>+ p7: 9: llm_build_report(llm_result, news_result, tokens_result,<br>, cnn_news_result, sentiment, rf_result,<br>, cnn_result, sentiment_result)<br>
+	p7 ->>+ p7: 9.1: insert_values_prompt_report(prompt, llm_analyze_result, rf_news,<br>, svm_tokens, cnn_news, sentiment,<br>, rf_result, cnn_result,<br>sentiment_result)
+	p7 -->>- p7: 9.1: return value
+	p7 ->>+ p7: 9.2: format_response_json(response.text)
+	p7 -->>- p7: 9.2: return value
+	p7 -->>- p1: 9: return value
+        

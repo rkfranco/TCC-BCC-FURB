@@ -1,0 +1,22 @@
+@startuml
+class DCNN {
+    call()
+    build()
+    get_config()
+    from_config()
+        embedding
+    bigram
+    trigram
+    fourgram
+    pool
+    dense_1
+    dropout
+    last_dense
+    __init__()
+}
+class CNNAnalyser {
+    cnn_news_analyse()
+        text_processor
+    __init__()
+}
+@enduml

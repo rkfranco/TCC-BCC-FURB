@@ -1,0 +1,62 @@
+Based on the information provided, generate a report in simple language so that a user can understand the analysis even without knowledge of machine learning algorithms. The report should consider the results from multiple agents:
+
+Internet search and Gemini 2.0 Flash LLM classification result: <LLM>
+
+SVM classification result trained with true and false news articles: <SVM_NEWS>
+
+Random forest classification result trained with token metadata from true and false news articles (["probability of being false", "Probability of being true"]): <RF_METADATA>
+
+CNN classification result trained with true and false news articles (Probability of being true) if the possibility is bigger than 0.5 then consider it as true: <CNN_NEWS>
+
+IA model to detect sentiment: The tabularisai/multilingual-sentiment-analysis classifier is a multilingual sentiment analysis model that predicts 5 granular sentiment classes (Very Negative, Negative, Neutral, Positive, Very Positive) along with a confidence score between 0 and 1. this transformer-based model processes raw text in Portuguese and other languages (up to 512 tokens) and outputs predictions in the format {"label": "Very Positive", "score": 0.97}: <SENTIMENTO>
+
+Use the weights provided for each agent to formulate the final decision. The report should be returned in the following JSON format (return a valid JSON, it is very important). Make sure all analysis is explained in simple terms. The answer must be written in Portuguese (Brazil). Use dates in the dd/mm/yyyy format, following the standard used in Brazil.
+if none confirmations are found then put a message in portuguese (pt-BR) to inform the user in the url field and set the reliability value to zero in newsConfirmationUrls:
+In the URLs obtained from online searches, avoid using social media URLs such as Instagram, X, Facebook and others.
+
+{
+  "agents": [
+    {
+      "weight": 5,
+      "newsConfirmationUrls": [
+        {
+          "url": "NEWS_URL - the site must still be accessible",
+          "reliability": "Site reliability rating, from 0 to 10 (only integer numbers)"
+        },
+        {
+          "url": "NEWS_URL - the site must still be accessible",
+          "reliability": "Site reliability rating, from 0 to 10 (only integer numbers)"
+        },
+        {
+          "url": "NEWS_URL - the site must still be accessible",
+          "reliability": "Site reliability rating, from 0 to 10 (only integer numbers)"
+        }
+      ],
+      "analysis": {
+        "result": "BOOLEAN indicating the result of the analysis",
+        "justification": "Justification of the analysis, citing relevant information"
+      }
+    },
+    {
+      "weight": 2,
+      "cnnNewsClassification": "<CNN_RESULT>"
+    },
+    {
+      "weight": 1,
+      "rfMetadataClassification": "<RF_RESULT>"
+    },
+    {
+      "weight": 1,
+      "svmNewsClassification": "<SVM_NEWS>"
+    },
+    {
+      "weight": 1,
+      "sentimentDetection": "<SENTIMENT_RESULT>",
+      "class": "Explain the result and inform the confidence of the answer and use only portuguese"
+    }
+  ],
+  "analysis": {
+    "result": "BOOLEAN indicating the final result of the analysis",
+    "justification": "Justification of the final analysis, considering the results from all agents. Also add a funny emoji based by the context."
+  }
+}

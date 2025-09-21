@@ -1,0 +1,8 @@
+@startuml
+class SVMNewsClassifier {
+    predict()
+        vectorizer
+    model
+    __init__()
+}
+@enduml

@@ -1,0 +1,9 @@
+@startuml
+class SentimentAnalyzer {
+    analyze()
+        model
+    tokenizer
+    sentiment_pipeline
+    __init__()
+}
+@enduml

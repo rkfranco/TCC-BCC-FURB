@@ -1,0 +1,32 @@
+Analyze the following news article provided by a user. Validate if the news is true or false:
+
+News: "<NOTICIA>"
+Source: "<FONTE>"
+Link: "<LINK>"
+Author: "<AUTOR>"
+Dissemination: "<DIVULGACAO>"
+
+Define the weights for each classification method:
+
+llmOnlineSearchClassification: Performs an online search across up to 25 URLs to validate whether the news is true. An LLM model receives the news articles and performs the validation. Recommended value: 5. (Best suited for more recent data.)
+rfMetadataClassification: Uses an Random Forest trained with various features and metadata about true and false news articles to perform the classification. Recommended value: 1.
+svmNewsClassification: Classifies news articles based on the textual content of the news. Recommended value: 1.
+cnnNewsClassification: A convolutional neural network developed in an academic project for binary news classification based on the textual content of the news. Recommended value: 2. (More accurate.)
+sentimentDetection: IA model to detect sentiment: The tabularisai/multilingual-sentiment-analysis classifier is a multilingual sentiment analysis model that predicts 5 granular sentiment classes (Very Negative, Negative, Neutral, Positive, Very Positive) along with a confidence score between 0 and 1. this transformer-based model processes raw text in Portuguese and other languages (up to 512 tokens) and outputs predictions in the format {"label": "Very Positive", "score": 0.97} Recommended value: 1.
+
+The answer must be written in Portuguese (Brazil).
+Use dates in the dd/mm/yyyy format, following the standard used in Brazil.
+
+the response should come in the following json format:
+
+{
+  "llmOnlineSearchClassification": Integer between one and ten, the sum of all weights must match 10,
+  "rfMetadataClassification": Integer between one and ten, the sum of all weights must match 10,
+  "svmNewsClassification": Integer between one and ten, the sum of all weights must match 10,
+  "cnnNewsClassification": Integer between one and ten, the sum of all weights must match 10,
+  "sentimentDetection": Integer between one and ten, the sum of all weights must match 10,
+  "analysis": {
+    "result": "BOOLEAN indicating the final result of the analysis",
+    "justification": "Justification of the final analysis, considering the results from all agents"
+  }
+}

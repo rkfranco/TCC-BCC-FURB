@@ -1,0 +1,52 @@
+Analyze the following news article provided by a user. Verify whether the news comes from a reliable source and whether the author has a trustworthy background. Then, use the results from a Google search to confirm the truthfulness of the article by checking whether it is validated by official and trustworthy sources. Also validate if the news is true or false using your own information.
+
+News: "<NOTICIA>"
+Source: "<FONTE>"
+Link: "<LINK>"
+Author: "<AUTOR>"
+Dissemination: "<DIVULGACAO>"
+
+The URLs listed below were obtained in online search about the news.
+There also been added the html of each link, analise then to verify the news.
+Analyze each of them and identify whether they are related to the content being evaluated.
+the value is between "":
+
+"<NOTICIAS_INTERNET>"
+
+Your answer must be returned exclusively in the form of a valid JSON object, which will be used as input for further processing.
+
+The current date is <DATA_ATUAL> ("%d/%m/%Y"). Use this date for analysis (your date may be out of date)
+
+In the analysis process, consider the following points:
+
+URL Accessibility and Trustworthiness: Check if the URL provided is accessible and if the website is considered trustworthy.
+Key Information Extraction: Identify and extract the main facts, events, people and places mentioned in the news.
+Use your knowledge and access to information to:
+    - Verify the accuracy of the facts presented in the news.
+    - Identify possible biases or conflicting information.
+    - Evaluate the relevance and impact of the news.
+
+Base your final judgment and reasoning on these elements and if you can define by your own if the news is fake or not.
+Only use the URL that were provided above in the analysis, even if there are not 3. If there is less than three put in the field a message informing that there are no more URLs find.
+Important: All textual content inside the JSON (such as justifications and labels) must be written in Portuguese (Brazil). Use dates in the dd/mm/yyyy format, following the standard used in Brazil.
+
+{
+  "newsConfirmationUrls": [
+    {
+      "url": "NEWS_URL the site must still be accessible",
+      "reliability": "A reliability rating for the site from 0 to 10 (only integer numbers)"
+    },
+    {
+      "url": "NEWS_URL the site must still be accessible",
+      "reliability": "A reliability rating for the site from 0 to 10 (only integer numbers)"
+    },
+    {
+      "url": "NEWS_URL the site must still be accessible",
+      "reliability": "A reliability rating for the site from 0 to 10 (only integer numbers)"
+    }
+  ],
+  "analysis": {
+    "result": "BOOLEAN indicating the result of the analysis",
+    "justification": "Justification of the analysis citing relevant information"
+  }
+}

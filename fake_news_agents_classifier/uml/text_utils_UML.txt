@@ -1,0 +1,10 @@
+@startuml
+class TextProcessor {
+    normalize()
+    preprocess()
+    extract_features()
+        nlp
+    stopwords
+    __init__()
+}
+@enduml

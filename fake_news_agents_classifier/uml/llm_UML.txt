@@ -1,0 +1,16 @@
+@startuml
+class LLMAnalyser {
+    get_key_words()
+    search_news()
+    insert_values_prompt()
+    insert_values_prompt_report()
+    format_response_json()
+    llm_analyze()
+    llm_build_report()
+        google_key
+    google_cx
+    api_key
+    model
+    __init__()
+}
+@enduml
